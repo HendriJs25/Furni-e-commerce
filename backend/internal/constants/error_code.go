@@ -1,7 +1,5 @@
 package constants
 
-type ErrorCode *string
-
 var (
 	CodeValidationError    string  = "VALIDATION_ERROR"
 	CodeMalformedJSON      string  = "MALFORMED_JSON"
@@ -9,6 +7,7 @@ var (
 	CodeForbidden          string  = "FORBIDDEN"
 	CodeCSRFInvalid        string  = "CSRF_INVALID"
 	CodeNotFound           *string = new("ROUTE_NOT_FOUND")
+	CodeNoMethodFound      *string = new("NO_METHOD_FOUND")
 	CodeInternalError      string  = "INTERNAL_ERROR"
 	CodeServiceUnavailable string  = "SERVICE_UNAVAILABLE"
 

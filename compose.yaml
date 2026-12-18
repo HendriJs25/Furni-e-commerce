@@ -1,0 +1,24 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: backend
+    stop_signal: SIGTERM
+    stop_grace_period: 40s
+    env_file:
+      - ./backend/.env
+    ports:
+      - "8001:8001"
+    healthcheck:
+      test:
+        - CMD
+        - wget
+        - -q
+        - -o
+        - /dev/null
+        - http://127.0.0.1:8001/api/v1/health
+      interval: 15s
+      timeout: 3s
+      retries: 3
+      start_period: 15s
