@@ -10,6 +10,7 @@ import (
 	"furni/internal/database"
 	"furni/internal/handler"
 	"furni/internal/logger"
+	"furni/internal/middleware"
 	"furni/internal/routes"
 	"net/http"
 	"os/signal"
@@ -51,6 +52,7 @@ func runServer() error {
 
 	bootstrap.SetupAppMode(cfg.App)
 	router := gin.New()
+	router.Use(middleware.RequestID(), middleware.RequestLogger(), middleware.HandlePanic())
 	router.HandleMethodNotAllowed = true
 	router.NoRoute(func(c *gin.Context) {
 		c.JSON(http.StatusNotFound, response.Response{

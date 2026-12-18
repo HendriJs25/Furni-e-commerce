@@ -8,7 +8,7 @@ var (
 	CodeCSRFInvalid        string  = "CSRF_INVALID"
 	CodeNotFound           *string = new("ROUTE_NOT_FOUND")
 	CodeNoMethodFound      *string = new("NO_METHOD_FOUND")
-	CodeInternalError      string  = "INTERNAL_ERROR"
+	CodeInternalError      *string = new("INTERNAL_ERROR")
 	CodeServiceUnavailable string  = "SERVICE_UNAVAILABLE"
 
 	CodeInvalidCredentials string = "INVALID_CREDENTIALS"
