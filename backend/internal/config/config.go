@@ -1,17 +1,28 @@
 package config
 
 type Config struct {
-	App App
+	App      App
+	Database *Database
 }
 
-func Load() *Config {
-	return &Config{
-		App: loadApp(),
+func Load() (*Config, error) {
+	database, err := loadDatabase()
+	if err != nil {
+		return nil, err
 	}
+
+	return &Config{
+		App:      loadApp(),
+		Database: database,
+	}, nil
 }
 
 func (c *Config) Validate() error {
 	if err := c.App.Validate(); err != nil {
+		return err
+	}
+
+	if err := c.Database.validate(); err != nil {
 		return err
 	}
 	return nil
