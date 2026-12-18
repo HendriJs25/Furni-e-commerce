@@ -15,7 +15,7 @@ var rootCmd = &cobra.Command{
 	Short: "furni application",
 	PersistentPreRunE: func(cmd *cobra.Command, args []string) error {
 		var err error
-		cfg = config.Load()
+		cfg, err = config.Load()
 		if err != nil {
 			return fmt.Errorf("failed to load config: %w", err)
 		}

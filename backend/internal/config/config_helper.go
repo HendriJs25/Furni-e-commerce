@@ -17,6 +17,27 @@ func getEnv(key, fallback string) string {
 	return trimmedValue
 }
 
+func getEnvRequired(key string) (string, error) {
+	value, exists := os.LookupEnv(key)
+	trimmedValue := strings.TrimSpace(value)
+	if !exists || trimmedValue == "" {
+		return "", fmt.Errorf("%s is required ", key)
+	}
+	return trimmedValue, nil
+}
+
+func getEnvInt(key string, fallback int) (int, error) {
+	valueStr, exists := os.LookupEnv(key)
+	if !exists {
+		return fallback, nil
+	}
+	valueInt, err := strconv.Atoi(strings.TrimSpace(valueStr))
+	if err != nil {
+		return 0, fmt.Errorf("failed to convert %s to int", valueStr)
+	}
+	return valueInt, nil
+}
+
 func getEnvBool(key string, fallback bool) bool {
 	value, exists := os.LookupEnv(key)
 	if !exists {

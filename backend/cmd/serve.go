@@ -7,6 +7,7 @@ import (
 	"furni/internal/bootstrap"
 	"furni/internal/common/response"
 	"furni/internal/constants"
+	"furni/internal/database"
 	"furni/internal/handler"
 	"furni/internal/logger"
 	"furni/internal/routes"
@@ -29,6 +30,23 @@ var serveCmd = &cobra.Command{
 }
 
 func runServer() error {
+	postgres, err := database.NewPostgres(cfg)
+	if err != nil {
+		return fmt.Errorf("failed to connect to postgres: %w", err)
+	}
+
+	defer func() {
+		if err := postgres.Close(); err != nil {
+			logger.Log.WithError(err).Error("failed to close postgres connection")
+		}
+	}()
+
+	logger.Log.WithFields(logrus.Fields{
+		"host": cfg.Database.Host,
+		"port": cfg.Database.Port,
+		"name": cfg.Database.Name,
+	}).Info("postgres connection established")
+
 	handlerRegistry := handler.NewRegistry()
 
 	bootstrap.SetupAppMode(cfg.App)
