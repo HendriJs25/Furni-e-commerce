@@ -1,6 +1,7 @@
 package main
 
 import (
+	"furni/cmd"
 	"log"
 	"time"
 )
@@ -12,4 +13,8 @@ func main() {
 	}
 
 	time.Local = loc
+
+	if err := cmd.Execute(); err != nil {
+		log.Fatalf("failed to execute: %v", err)
+	}
 }
