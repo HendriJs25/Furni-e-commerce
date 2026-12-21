@@ -13,5 +13,5 @@ func WithContext(ctx context.Context) *logrus.Entry {
 	if requestID := helper.GetRequestID(ctx); requestID != "" {
 		fields["request_id"] = requestID
 	}
-	return logrus.WithFields(fields)
+	return Log.WithFields(fields)
 }

@@ -19,10 +19,10 @@ func MessageJa(err error) string {
 	switch {
 	case errors.Is(err, errConstant.ErrBadRequest):
 		return "入力内容に誤りがあります"
-	/*case errors.Is(err, errConstant.ErrInvalidEmailOrPassword):
+	case errors.Is(err, errConstant.ErrInvalidCredentials):
 		return "メールアドレスまたはパスワードが正しくありません"
-	case errors.Is(err, errConstant.ErrPasswordIncorrect):
-		return "現在のパスワードが正しくありません" */
+	/*case errors.Is(err, errConstant.ErrPasswordIncorrect):
+	return "現在のパスワードが正しくありません" */
 	case errors.Is(err, errConstant.ErrInvalidCSRFToken):
 		return "CSRFトークンの検証に失敗しました"
 	case errors.Is(err, errConstant.ErrInvalidToken):

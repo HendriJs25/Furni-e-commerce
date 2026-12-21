@@ -6,12 +6,15 @@ import (
 	"fmt"
 	"furni/internal/bootstrap"
 	"furni/internal/common/response"
+	"furni/internal/common/validator"
 	"furni/internal/constants"
 	"furni/internal/database"
 	"furni/internal/handler"
 	"furni/internal/logger"
 	"furni/internal/middleware"
+	"furni/internal/repository"
 	"furni/internal/routes"
+	"furni/internal/services"
 	"net/http"
 	"os/signal"
 	"syscall"
@@ -48,7 +51,14 @@ func runServer() error {
 		"name": cfg.Database.Name,
 	}).Info("postgres connection established")
 
-	handlerRegistry := handler.NewRegistry()
+	v, err := validator.New()
+	if err != nil {
+		return fmt.Errorf("failed to initialize validator: %w", err)
+	}
+
+	repositoryRegistry := repository.NewRegistry(postgres.DB)
+	serviceRegistry := services.NewRegistry(repositoryRegistry)
+	handlerRegistry := handler.NewRegistry(serviceRegistry, v)
 
 	bootstrap.SetupAppMode(cfg.App)
 	router := gin.New()
