@@ -34,5 +34,13 @@ func Execute() error {
 func registerCommands() {
 	rootCmd.AddCommand(
 		serveCmd,
+		migrateCmd,
+	)
+
+	migrateCmd.AddCommand(
+		migrateUpCmd,
+		migrateDownCmd,
+		migrateForceCmd,
+		migrateVersionCmd,
 	)
 }
