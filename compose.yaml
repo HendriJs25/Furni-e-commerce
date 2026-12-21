@@ -26,7 +26,7 @@ services:
     ports:
       - "127.0.0.1:5432:5432"
     healthcheck:
-      test: [ "CMD-SHELL", "pg_isready -U postgres -d user_service_db" ]
+      test: [ "CMD-SHELL", "pg_isready -U postgres -d furni_db" ]
       interval: 5s
       timeout: 5s
       retries: 5
@@ -34,6 +34,7 @@ services:
       - furni-data:/var/lib/postgresql/
     networks:
       - furni-data-network
+      - furni-storage-network
   backend:
     build:
       context: ./backend
@@ -71,3 +72,5 @@ networks:
   furni-data-network:
     driver: bridge
     internal: true
+  furni-storage-network:
+    driver: bridge
