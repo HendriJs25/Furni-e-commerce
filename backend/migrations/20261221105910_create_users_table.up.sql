@@ -4,7 +4,7 @@ CREATE TABLE users(
     last_name varchar(125) NOT NULL,
     full_name varchar(255) NOT NULL,
     email varchar(255) NOT NULL,
-    password text NOT NULL,
+    password_hash text NOT NULL,
     role_code text NOT NULL DEFAULT 'customer'
                   CHECK ( role_code IN ('customer', 'admin')),
     created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
